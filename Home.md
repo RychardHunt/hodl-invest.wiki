@@ -8,8 +8,6 @@ Develop trading parameters and interfacing with various cryptocurrency exchanges
 
 
 Auxiliary Team:  
-Vincent Cheng:  
-Winston Mills:    
-Pong Cheecharern:     
-
-[![Gitter chat](https://badges.gitter.im/MutualFund/Lobby.png)](https://gitter.im/MutualFund/Lobby)
+Vincent Cheng   
+Winston Mills     
+Pong Cheecharern      
