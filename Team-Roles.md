@@ -4,7 +4,7 @@ Provide requirements and develop landing, user login, and portfolio allocations 
 Alex Wu - Full Stack Developer:     
 Develop and maintain databases and security for sensitive user information.     
 Kenny Zhao - Full Stack Developer:     
-Develop backend restful server api. 
+Develop backend restful server api for frontend client to make api calls to.
 
 Auxiliary Team:     
 Aaron Lin - Full Stack Developer:    
