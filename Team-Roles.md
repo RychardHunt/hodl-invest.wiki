@@ -4,7 +4,7 @@ Provide requirements and develop landing, user login, and portfolio allocations 
 Alex Wu - Full Stack Developer:     
 Develop and maintain databases and security for sensitive user information.     
 Kenny Zhao - Full Stack Developer:     
-Develop trading parameters and interfacing with various cryptocurrency exchanges.     
+Develop backend restful server api. 
 
 Auxiliary Team:     
 Aaron Lin - Full Stack Developer:    
