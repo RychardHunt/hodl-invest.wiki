@@ -5,7 +5,7 @@ https://hodl-invest.herokuapp.com/
 
 https://github.com/RychardHunt/hodl-invest/tree/develop/client/hodl-invest
 
-The client directory which contains our front-end code written in react.js and react-bootstrap. 
+The client directory which contains our front-end code written in react.js and react-bootstrap. In order to run it on your local machine run the commands npm install and npn start. This should open up the front end client on local host at port 3000.
 * The public directory contains the main index.html page with a simple root div that is managed by the react DOM along with an asset directory with all of our static images 
 * The src directory contains all our jsx and css classes. React transpiles the .jsx classes into javascript which gets rendered into the DOM.
 
