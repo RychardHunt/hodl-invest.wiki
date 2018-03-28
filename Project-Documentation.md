@@ -1,7 +1,7 @@
 Project is separated into two main directories. 
 
 ***
-
+https://hodl-invest.herokuapp.com/
 https://github.com/RychardHunt/hodl-invest/tree/develop/client/hodl-invest
 
 The client directory which contains our front-end code written in react.js and react-bootstrap. 
@@ -10,8 +10,7 @@ The client directory which contains our front-end code written in react.js and r
 
 
 ***
-
-
+https://hodl-invest-server.herokuapp.com/
 https://github.com/RychardHunt/hodl-invest/tree/develop/server/hodl-invest/src/main/java/com/kenny/hodlinvest
 
 The server directory contains our back-end server API written in java and spring boot which the client makes api calls to. In order to run the server on your local machine just open the server directory in a Java IDE and run the main method contained in the class HodlInvestApplication.java. Now you can open the browser and go to http://localhost:8080/ where you should be able to see an instruction. Use the api documentation as reference along with [postman](https://www.getpostman.com/) to make HTTP requests to the server to see it in action.
