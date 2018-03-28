@@ -1,0 +1,261 @@
+Project is separated into two main directories. 
+
+***
+
+https://github.com/RychardHunt/hodl-invest/tree/develop/client/hodl-invest
+
+The client directory which contains our front-end code written in react.js and react-bootstrap. 
+* The public directory contains the main index.html page with a simple root div that is managed by the react DOM along with an asset directory with all of our static images 
+* The src directory contains all our jsx and css classes. React transpiles the .jsx classes into javascript which gets rendered into the DOM.
+
+
+***
+
+
+https://github.com/RychardHunt/hodl-invest/tree/develop/server/hodl-invest/src/main/java/com/kenny/hodlinvest
+
+The server directory contains our back-end server API written in java and spring boot which the client makes api calls to. In order to run the server on your local machine just open the server directory in a Java IDE and run the main method contained in the class HodlInvestApplication.java. Now you can open the browser and go to http://localhost:8080/ where you should be able to see an instruction. Use the api documentation as reference along with [postman](https://www.getpostman.com/) to make HTTP requests to the server to see it in action.
+
+* The controller directory has web controllers that are responsible for handling HTTP requests by calling on classes in service directory.
+
+* The database directory contains the code for interacting with the database. Currently the database is an in memory database but will be migrated to a PostGresSQL database.
+
+* The exceptions directory contains all the exceptions that will be sent as a response due to invalid HTTP requests.
+
+* The model directory contains classes that define the structure of the objects.
+
+* The service directory contains the list of classes that directly interact with the databases and gets called on by controllers.
+
+* The util directory contains utility classes.
+
+**hodl-invest server API documentation**
+https://hodl-invest-server.herokuapp.com/
+----
+
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/**
+
+
+* **Method:**
+  
+
+  `GET`  
+*  **URL Params**
+
+   **Required:** N/A
+ 
+
+   **Optional:** N/A
+   
+ * **Sample Call:**
+
+ ```
+ var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users/");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+
+xhr.send(data);
+ ```
+
+**Returns JSON**
+```
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+
+xhr.send(data);
+```
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+   `username=[string]`
+   `passwordHash=[string]`
+   `name=[string]`
+   `email=[string]`
+   `playMoney=[integer]`
+
+   **Optional:**
+
+
+* **Sample Call:**
+```
+var data = JSON.stringify({
+  "username": "bobthebuilder",
+  "passwordHash": "fakepassword",
+  "name": "johnny",
+  "email": "johnny@email.com",
+  "playMoney": 2000,
+  "transactions": []
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+
+xhr.send(data);
+```  
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/{username}**
+
+* **Method:**
+  `GET`
+  `DELETE`
+  
+*  **URL Params**
+  {username} (string)
+
+   **Optional:**
+
+
+* **Sample Call:**
+
+```
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users/ninja");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+
+xhr.send(data);
+```
+
+
+```
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("DELETE", "https://hodl-invest-server.herokuapp.com/api/v1/users/ninja");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+
+xhr.send(data);
+```
+
+  
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/{username}/transactions/{amount}**
+
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+ {username}   {string}
+ {amount}     {double}
+   **Required:** N/A
+
+   **Optional:** N/A
+ 
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/zoro/transactions**
+
+* **Method:**
+  
+  `GET`
+  
+*  **URL Params**
+
+   **Required:**
+
+   **Optional:**
+
+    **Returns JSON**
+```
+     [
+    {
+        "cryptocoin": {
+            "ticker": "btc",
+            "price": 6543
+        },
+        "timestamp": "2018-03-28T04:28:13.756"
+    },
+    {
+        "cryptocoin": {
+            "ticker": "eth",
+            "price": 525
+        },
+        "timestamp": "2018-03-28T04:28:13.756"
+    }
+  ]
+```
+* **Notes:**
+
+* **Method:**
+  
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+    `ticker=[string]`
+   `price=[double]`
+   **Optional:**
+   
+* **Sample Call:**
+
+```
+var data = JSON.stringify({
+  "ticker": "abc",
+  "price": 22
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/zoro/transactions");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+
+xhr.send(data);
+```
+
+
+
