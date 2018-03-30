@@ -258,5 +258,52 @@ xhr.setRequestHeader("cache-control", "no-cache");
 xhr.send(data);
 ```
 
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/login**
+
+* **Method:**
+  
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+'username=[string]'
+'password=[string]'
+   **Optional:**
+
+    **Sample Body**
+```
+{
+            "username": "zoro",
+            "password": "fakepassword"
+}
+```
+
+    **Returns JSON**
+
+```
+   {
+    "token": "bS30Kkpbwj8rvUXtWVZzOKzWGoJjyatLVF17397vNW329gY6wdqJDdlj8BrNhif3",
+    "username": "zoro"
+}
+```
+
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/logout**
+
+* **Method:**
+  
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+'token=[string]'
+
+    **Sample Body**
+```
+{
+    "token": "bS30Kkpbwj8rvUXtWVZzOKzWGoJjyatLVF17397vNW329gY6wdqJDdlj8BrNhif3",
+}
+```
 
 
