@@ -271,12 +271,27 @@ xhr.send(data);
 'password=[string]'
    **Optional:**
 
-    **Sample Body**
+* **Sample Call:**
 ```
-{
-            "username": "zoro",
-            "password": "fakepassword"
-}
+var data = JSON.stringify({
+  "username": "zoro",
+  "password": "fakepassword"
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/login");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+
+xhr.send(data);
 ```
 
     **Returns JSON**
@@ -299,11 +314,27 @@ xhr.send(data);
    **Required:**
 'token=[string]'
 
-    **Sample Body**
+* **Sample Call:**
 ```
-{
-    "token": "bS30Kkpbwj8rvUXtWVZzOKzWGoJjyatLVF17397vNW329gY6wdqJDdlj8BrNhif3",
-}
+var data = JSON.stringify({
+  "token": "id8qGYO1ClxCIBqZNfUTX9W5EzKgzWJ8unCXcbN3iuTh2qRPTNcYACk2GJKHdkOV"
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/logout");
+xhr.setRequestHeader("content-type", "application/json");
+xhr.setRequestHeader("cache-control", "no-cache");
+xhr.setRequestHeader("postman-token", "b170b67a-826a-12a4-cb94-f25111ee2d8f");
+
+xhr.send(data);
 ```
 
 
