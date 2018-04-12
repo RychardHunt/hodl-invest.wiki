@@ -69,7 +69,7 @@ xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users/");
 xhr.setRequestHeader("content-type", "application/json");
 xhr.setRequestHeader("cache-control", "no-cache");
 
-xhr.send(data);
+xhr.send(null);
  ```
 
 * **Method:**
@@ -131,6 +131,8 @@ xhr.send(data);
 * **Sample Call:**
 
 ```
+var data = null;
+
 var xhr = new XMLHttpRequest();
 xhr.withCredentials = true;
 
@@ -141,10 +143,22 @@ xhr.addEventListener("readystatechange", function () {
 });
 
 xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users/ninja");
-xhr.setRequestHeader("content-type", "application/json");
-xhr.setRequestHeader("cache-control", "no-cache");
+xhr.setRequestHeader("Content-Type", "application/json");
+xhr.setRequestHeader("Cache-Control", "no-cache");
 
 xhr.send(data);
+```
+
+* **Returns JSON:**
+
+```
+{
+    "username": "ninja",
+    "name": "tyler",
+    "playMoney": 100000,
+    "transactions": [],
+    "portfolio": {}
+}
 ```
 
 * **Method:**
@@ -195,24 +209,28 @@ xhr.send(data);
 
    **Optional:**
 
-    **Returns JSON**
+* **Returns JSON:**
 ```
-     [
+   [
     {
         "cryptocoin": {
             "ticker": "btc",
             "price": 6543
         },
-        "timestamp": "2018-03-28T04:28:13.756"
+        "amount": 5,
+        "transactionType": "BUY",
+        "timestamp": "2018-04-12T18:45:49.741"
     },
     {
         "cryptocoin": {
             "ticker": "eth",
             "price": 525
         },
-        "timestamp": "2018-03-28T04:28:13.756"
+        "amount": 3,
+        "transactionType": "SELL",
+        "timestamp": "2018-04-12T18:45:49.741"
     }
-  ]
+]
 ```
 
 * **https://hodl-invest-server.herokuapp.com/api/v1/users/login**
