@@ -50,8 +50,6 @@ https://hodl-invest-server.herokuapp.com/
 * **Data Params**
 
    **Required:**
-
-   `username=[string]`
    
  * **Sample Call:**
 
