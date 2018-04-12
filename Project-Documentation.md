@@ -140,7 +140,7 @@ xhr.addEventListener("readystatechange", function () {
   }
 });
 
-xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users/ninja");
+xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users/zoro");
 xhr.setRequestHeader("Content-Type", "application/json");
 xhr.setRequestHeader("Cache-Control", "no-cache");
 
