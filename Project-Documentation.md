@@ -43,7 +43,7 @@ https://hodl-invest-server.herokuapp.com/
 
   `GET`  
 
-  **URL Params**
+*  **URL Params**
 
    **Required:**
 
