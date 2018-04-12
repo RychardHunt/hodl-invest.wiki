@@ -29,6 +29,8 @@ The server directory contains our back-end server API written in java and spring
 
 * The util directory contains utility classes.
 
+***
+
 **hodl-invest server API documentation**
 https://hodl-invest-server.herokuapp.com/
 ----
@@ -40,12 +42,16 @@ https://hodl-invest-server.herokuapp.com/
   
 
   `GET`  
-*  **URL Params**
 
-   **Required:** N/A
- 
+  **URL Params**
 
-   **Optional:** N/A
+   **Required:**
+
+* **Data Params**
+
+   **Required:**
+
+   `username=[string]`
    
  * **Sample Call:**
 
@@ -66,23 +72,6 @@ xhr.setRequestHeader("cache-control", "no-cache");
 xhr.send(data);
  ```
 
-**Returns JSON**
-```
-var xhr = new XMLHttpRequest();
-xhr.withCredentials = true;
-
-xhr.addEventListener("readystatechange", function () {
-  if (this.readyState === 4) {
-    console.log(this.responseText);
-  }
-});
-
-xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/users");
-xhr.setRequestHeader("content-type", "application/json");
-xhr.setRequestHeader("cache-control", "no-cache");
-
-xhr.send(data);
-```
 * **Method:**
 
   `POST`
@@ -90,25 +79,23 @@ xhr.send(data);
 *  **URL Params**
 
    **Required:**
- 
+
+* **Data Params**
+
+   **Required:**
+
    `username=[string]`
-   `passwordHash=[string]`
+   `password=[string]`
    `name=[string]`
    `email=[string]`
-   `playMoney=[integer]`
-
-   **Optional:**
-
 
 * **Sample Call:**
 ```
 var data = JSON.stringify({
-  "username": "bobthebuilder",
-  "passwordHash": "fakepassword",
-  "name": "johnny",
-  "email": "johnny@email.com",
-  "playMoney": 2000,
-  "transactions": []
+  "username": "user",
+  "name": "tyler",
+  "email": "email@email.com",
+  "password": "password"
 });
 
 var xhr = new XMLHttpRequest();
@@ -121,8 +108,8 @@ xhr.addEventListener("readystatechange", function () {
 });
 
 xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/");
-xhr.setRequestHeader("content-type", "application/json");
-xhr.setRequestHeader("cache-control", "no-cache");
+xhr.setRequestHeader("Content-Type", "application/json");
+xhr.setRequestHeader("Cache-Control", "no-cache");
 
 xhr.send(data);
 ```  
@@ -130,13 +117,16 @@ xhr.send(data);
 
 * **Method:**
   `GET`
-  `DELETE`
   
 *  **URL Params**
-  {username} (string)
 
-   **Optional:**
+   **Required:**
 
+   `username=[string]`
+
+* **Data Params**
+
+   **Required:**
 
 * **Sample Call:**
 
@@ -157,6 +147,24 @@ xhr.setRequestHeader("cache-control", "no-cache");
 xhr.send(data);
 ```
 
+* **Method:**
+  `DELETE`
+
+*  **URL Params**
+
+   **Required:**
+
+   `username=[string]`
+
+
+* **Data Params**
+
+   **Required:**
+
+   `token=[string]`
+
+
+* **Sample Call:**
 
 ```
 var xhr = new XMLHttpRequest();
@@ -174,21 +182,6 @@ xhr.setRequestHeader("cache-control", "no-cache");
 
 xhr.send(data);
 ```
-
-  
-* **https://hodl-invest-server.herokuapp.com/api/v1/users/{username}/transactions/{amount}**
-
-
-* **Method:**
-
-  `POST`
-  
-*  **URL Params**
- {username}   {string}
- {amount}     {double}
-   **Required:** N/A
-
-   **Optional:** N/A
  
 * **https://hodl-invest-server.herokuapp.com/api/v1/users/zoro/transactions**
 
@@ -221,55 +214,23 @@ xhr.send(data);
     }
   ]
 ```
-* **Notes:**
-
-* **Method:**
-  
-  `POST`
-  
-*  **URL Params**
-
-   **Required:**
-    `ticker=[string]`
-   `price=[double]`
-   **Optional:**
-   
-* **Sample Call:**
-
-```
-var data = JSON.stringify({
-  "ticker": "abc",
-  "price": 22
-});
-
-var xhr = new XMLHttpRequest();
-xhr.withCredentials = true;
-
-xhr.addEventListener("readystatechange", function () {
-  if (this.readyState === 4) {
-    console.log(this.responseText);
-  }
-});
-
-xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/zoro/transactions");
-xhr.setRequestHeader("content-type", "application/json");
-xhr.setRequestHeader("cache-control", "no-cache");
-
-xhr.send(data);
-```
 
 * **https://hodl-invest-server.herokuapp.com/api/v1/users/login**
 
 * **Method:**
   
   `POST`
-  
+
 *  **URL Params**
 
    **Required:**
-'username=[string]'
-'password=[string]'
-   **Optional:**
+
+* **Data Params**
+
+   **Required:**
+
+   `username=[string]` 
+   `password=[string]`
 
 * **Sample Call:**
 ```
@@ -294,7 +255,7 @@ xhr.setRequestHeader("cache-control", "no-cache");
 xhr.send(data);
 ```
 
-    **Returns JSON**
+* **Returns JSON:**
 
 ```
    {
@@ -309,10 +270,15 @@ xhr.send(data);
   
   `POST`
   
-*  **URL Params**
+  **URL Params**
 
    **Required:**
-'token=[string]'
+
+* **Data Params**
+
+   **Required:**
+
+   `token=[string]`
 
 * **Sample Call:**
 ```
@@ -332,9 +298,138 @@ xhr.addEventListener("readystatechange", function () {
 xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/logout");
 xhr.setRequestHeader("content-type", "application/json");
 xhr.setRequestHeader("cache-control", "no-cache");
-xhr.setRequestHeader("postman-token", "b170b67a-826a-12a4-cb94-f25111ee2d8f");
 
 xhr.send(data);
 ```
+
+
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/buy/{ticker}/{amount}**
+
+
+* **Method:**
+
+  `POST`  
+
+  **URL Params**
+
+   **Required:**
+   
+   `ticker=[string]`
+   `amount=[double]`
+
+* **Data Params**
+
+   **Required:**
+
+   `token=[string]`
+   
+ * **Sample Call:**
+
+```
+var data = JSON.stringify({
+  "token": "sBaDqq91QKYfPSILejlE7mlHttqbykbT2EgVZJrGqwroyci9rJRaBvW4WomKBXaD",
+  "username": "user"
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/buy/xrp/500");
+xhr.setRequestHeader("Content-Type", "application/json");
+xhr.setRequestHeader("Cache-Control", "no-cache");
+
+xhr.send(data);
+```
+
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/sell/{ticker}/{amount}**
+
+
+* **Method:**
+
+  `POST`  
+
+  **URL Params**
+
+   **Required:**
+   
+   `ticker=[string]`
+   `amount=[double]`
+
+* **Data Params**
+
+   **Required:**
+
+   `token=[string]`
+   
+ * **Sample Call:**
+
+```
+var data = JSON.stringify({
+  "token": "sBaDqq91QKYfPSILejlE7mlHttqbykbT2EgVZJrGqwroyci9rJRaBvW4WomKBXaD",
+  "username": "user"
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("POST", "https://hodl-invest-server.herokuapp.com/api/v1/users/sell/xrp/500");
+xhr.setRequestHeader("Content-Type", "application/json");
+xhr.setRequestHeader("Cache-Control", "no-cache");
+
+xhr.send(data);
+```
+
+
+* **https://hodl-invest-server.herokuapp.com/api/v1/cryptocoins/{ticker}*
+
+
+* **Method:**
+
+  `GET`  
+
+  **URL Params**
+
+   **Required:**
+   
+   `ticker=[string]`
+
+* **Data Params**
+
+   **Required:**
+   
+ * **Sample Call:**
+
+```
+var data = null;
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("GET", "https://hodl-invest-server.herokuapp.com/api/v1/cryptocoins/BTC");
+xhr.setRequestHeader("Content-Type", "application/json");
+xhr.setRequestHeader("Cache-Control", "no-cache");
+xhr.setRequestHeader("Postman-Token", "daead1f1-6344-42b5-89dc-92981df21b62");
+
+xhr.send(data);
+```
+
 
 
