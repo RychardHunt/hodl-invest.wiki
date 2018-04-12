@@ -151,11 +151,41 @@ xhr.send(data);
 
 ```
 {
-    "username": "ninja",
-    "name": "tyler",
-    "playMoney": 100000,
-    "transactions": [],
-    "portfolio": {}
+    "username": "zoro",
+    "name": "kenny",
+    "playMoney": 76909.33368264533,
+    "transactions": [
+        {
+            "cryptocoin": {
+                "ticker": "btc",
+                "price": 6543
+            },
+            "amount": 5,
+            "transactionType": "BUY",
+            "timestamp": "2018-04-12T18:45:49.741"
+        },
+        {
+            "cryptocoin": {
+                "ticker": "eth",
+                "price": 525
+            },
+            "amount": 3,
+            "transactionType": "SELL",
+            "timestamp": "2018-04-12T18:45:49.741"
+        },
+        {
+            "cryptocoin": {
+                "ticker": "BTC",
+                "price": 7696.888772451555
+            },
+            "amount": 3,
+            "transactionType": "BUY",
+            "timestamp": "2018-04-12T19:02:54.113"
+        }
+    ],
+    "portfolio": {
+        "BTC": 3
+    }
 }
 ```
 
