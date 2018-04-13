@@ -225,7 +225,7 @@ xhr.setRequestHeader("cache-control", "no-cache");
 xhr.send(data);
 ```
  
-* **https://hodl-invest-server.herokuapp.com/api/v1/users/zoro/transactions**
+* **https://hodl-invest-server.herokuapp.com/api/v1/users/{username}/transactions**
 
 * **Method:**
   
