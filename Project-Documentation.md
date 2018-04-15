@@ -368,6 +368,7 @@ xhr.send(data);
    **Required:**
 
    `token=[string]`
+   'username=[username]'
    
  * **Sample Call:**
 
@@ -412,6 +413,7 @@ xhr.send(data);
    **Required:**
 
    `token=[string]`
+   'username=[username]'
    
  * **Sample Call:**
 
